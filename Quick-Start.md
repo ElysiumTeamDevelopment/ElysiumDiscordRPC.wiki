@@ -17,13 +17,13 @@ Make sure you have:
 ## Step 1: Download the Module
 
 ### Option A: Download Release (Recommended)
-1. Go to [Releases page](https://github.com/username/ElysiumDiscordRPC/releases)
+1. Go to [Releases page](https://github.com/ElysiumDevelopment/ElysiumDiscordRPC/releases)
 2. Download `ElysiumDiscordRPC-vX.X.X.zip`
 3. Extract the archive
 
 ### Option B: Clone Repository
 ```bash
-git clone https://github.com/username/ElysiumDiscordRPC.git
+git clone https://github.com/ElysiumDevelopment/ElysiumDiscordRPC.git
 ```
 
 ---

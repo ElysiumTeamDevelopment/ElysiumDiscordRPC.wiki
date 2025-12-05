@@ -45,7 +45,7 @@ These add extra features but aren't required:
 
 ### Method A: GitHub Releases (Recommended for Beginners)
 
-1. Go to: https://github.com/username/ElysiumDiscordRPC/releases
+1. Go to: https://github.com/ElysiumDevelopment/ElysiumDiscordRPC/releases
 2. Find the latest release
 3. Download one of:
    - `ElysiumDiscordRPC-core.zip` — Core files only
@@ -55,12 +55,12 @@ These add extra features but aren't required:
 ### Method B: Git Clone (For Developers)
 
 ```bash
-git clone https://github.com/username/ElysiumDiscordRPC.git
+git clone https://github.com/ElysiumDevelopment/ElysiumDiscordRPC.git
 ```
 
 ### Method C: Download ZIP from GitHub
 
-1. Go to: https://github.com/username/ElysiumDiscordRPC
+1. Go to: https://github.com/ElysiumDevelopment/ElysiumDiscordRPC
 2. Click green "Code" button
 3. Click "Download ZIP"
 4. Extract the ZIP file

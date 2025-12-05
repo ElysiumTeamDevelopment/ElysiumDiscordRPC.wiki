@@ -355,8 +355,8 @@ discord_set_custom("Test", "Diagnostic")
 ## 📞 Still Having Issues?
 
 1. Check the [[FAQ]]
-2. Search [existing issues](https://github.com/username/ElysiumDiscordRPC/issues)
-3. Create a [new issue](https://github.com/username/ElysiumDiscordRPC/issues/new) with:
+2. Search [existing issues](https://github.com/ElysiumDevelopment/ElysiumDiscordRPC/issues)
+3. Create a [new issue](https://github.com/ElysiumDevelopment/ElysiumDiscordRPC/issues/new) with:
    - Ren'Py version
    - Operating system
    - Error messages

@@ -66,7 +66,7 @@
 If you just want to try it out — here are the minimum steps:
 
 ### Step 1: Download Files
-Download the [latest release](https://github.com/username/ElysiumDiscordRPC/releases) and extract it.
+Download the [latest release](https://github.com/ElysiumDevelopment/ElysiumDiscordRPC/releases) and extract it.
 
 ### Step 2: Copy to Project
 Copy these files to your project's `game/` folder:
@@ -125,7 +125,7 @@ Launch your game — Discord status should appear!
 ## 🆘 Need Help?
 
 - 📖 Read the **[[FAQ|FAQ]]**
-- 🐛 Create an [Issue on GitHub](https://github.com/username/ElysiumDiscordRPC/issues)
+- 🐛 Create an [Issue on GitHub](https://github.com/ElysiumDevelopment/ElysiumDiscordRPC/issues)
 - 💬 Ask in the [Ren'Py Discord community](https://discord.gg/renpy)
 
 ---

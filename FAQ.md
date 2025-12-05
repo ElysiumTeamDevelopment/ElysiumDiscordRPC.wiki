@@ -276,9 +276,9 @@ Yes! The module is MIT licensed — use it freely in any project, commercial or 
 ## Still Have Questions?
 
 - Check [[Common Errors|Common-Errors]] for specific error solutions
-- Search [GitHub Issues](https://github.com/username/ElysiumDiscordRPC/issues)
+- Search [GitHub Issues](https://github.com/ElysiumDevelopment/ElysiumDiscordRPC/issues)
 - Ask in the [Ren'Py Discord](https://discord.gg/renpy)
-- Create a [new issue](https://github.com/username/ElysiumDiscordRPC/issues/new)
+- Create a [new issue](https://github.com/ElysiumDevelopment/ElysiumDiscordRPC/issues/new)
 
 ---
 

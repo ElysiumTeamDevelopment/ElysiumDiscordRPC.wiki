@@ -27,6 +27,6 @@
 ---
 
 ### Quick Links
-- [GitHub Repository](https://github.com/username/ElysiumDiscordRPC)
+- [GitHub Repository](https://github.com/ElysiumDevelopment/ElysiumDiscordRPC)
 - [Discord Developer Portal](https://discord.com/developers/applications)
 - [Ren'Py Documentation](https://www.renpy.org/doc/html/)
