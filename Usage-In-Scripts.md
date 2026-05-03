@@ -245,7 +245,24 @@ else:
     pass  # Discord not available
 ```
 
-### Enable/Disable Discord RPC
+### Connect/Disconnect Discord RPC
+
+Use these when you only want to connect or disconnect the live Discord RPC session:
+
+```python
+# Disconnect from Discord
+$ discord_rpc.disconnect()
+
+# Connect again
+$ discord_rpc.connect()
+
+# Toggle live connection
+$ toggle_discord_rpc()
+```
+
+### Enable/Disable Feature
+
+Use these when you want to change whether the module is enabled as a feature:
 
 ```python
 # Disable
@@ -253,9 +270,20 @@ $ discord_rpc.disable()
 
 # Enable
 $ discord_rpc.enable()
+```
 
-# Toggle
-$ toggle_discord_rpc()
+For buttons inside `screen preferences()`, use a wrapper that returns `None`:
+
+```renpy
+init python:
+    def set_discord_rpc_connected(connected):
+        if connected:
+            if not discord_rpc.enabled:
+                discord_rpc.enabled = True
+            discord_rpc.connect()
+        else:
+            discord_rpc.disconnect()
+        return None
 ```
 
 ---

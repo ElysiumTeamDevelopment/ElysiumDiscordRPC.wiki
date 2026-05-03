@@ -188,7 +188,7 @@ Full control over Discord connection. Access via `discord_rpc` object.
 
 ### discord_rpc.enable()
 
-Enables Discord RPC and connects.
+Enables Discord RPC as a feature and connects.
 
 ```python
 $ discord_rpc.enable()
@@ -196,11 +196,13 @@ $ discord_rpc.enable()
 
 **Returns:** `True` if successful, `False` if error
 
+**Screen note:** `enable()` returns a bool. In Ren'Py screen button actions, wrap it in your own function that returns `None`, so menu flow is not affected.
+
 ---
 
 ### discord_rpc.disable()
 
-Disables Discord RPC and disconnects.
+Disables Discord RPC as a feature and disconnects.
 
 ```python
 $ discord_rpc.disable()
@@ -210,7 +212,7 @@ $ discord_rpc.disable()
 
 ### discord_rpc.connect(sync_startup)
 
-Connects to Discord.
+Connects to Discord without changing the persistent enabled preference.
 
 ```python
 $ discord_rpc.connect()                    # Use config settings
@@ -226,7 +228,7 @@ $ discord_rpc.connect(sync_startup=False)  # Force asynchronous
 
 ### discord_rpc.disconnect()
 
-Disconnects from Discord.
+Disconnects from Discord without changing the persistent enabled preference.
 
 ```python
 $ discord_rpc.disconnect()
@@ -382,7 +384,7 @@ $ discord_rpc.update_presence(**template)
 
 ### toggle_discord_rpc()
 
-Toggles Discord RPC on/off.
+Toggles live Discord RPC connection on/off.
 
 ```python
 $ toggle_discord_rpc()

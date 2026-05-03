@@ -180,6 +180,7 @@ label start:
 ### Learn More
 - [[Basic Configuration|Basic-Configuration]] — customize your setup
 - [[Usage in Scripts|Usage-In-Scripts]] — all the ways to update status
+- [[Settings Menu|Settings-Menu]] — add connect/disconnect buttons to preferences
 - [[Adding Images|Adding-Images]] — add custom images to Discord
 
 ---
