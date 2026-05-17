@@ -272,18 +272,11 @@ $ discord_rpc.disable()
 $ discord_rpc.enable()
 ```
 
-For buttons inside `screen preferences()`, use a wrapper that returns `None`:
+For buttons inside `screen preferences()`, use the built-in screen helper:
 
 ```renpy
-init python:
-    def set_discord_rpc_connected(connected):
-        if connected:
-            if not discord_rpc.enabled:
-                discord_rpc.enabled = True
-            discord_rpc.connect()
-        else:
-            discord_rpc.disconnect()
-        return None
+textbutton _("On") action Function(set_discord_rpc_connected, True)
+textbutton _("Off") action Function(set_discord_rpc_connected, False)
 ```
 
 ---

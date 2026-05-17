@@ -392,6 +392,21 @@ $ toggle_discord_rpc()
 
 ---
 
+### set_discord_rpc_connected(connected, notify=True)
+
+Connects or disconnects live Discord RPC without changing `persistent.discord_rpc_enabled`.
+
+Use this in `screen preferences()` buttons:
+
+```renpy
+textbutton _("On") action Function(set_discord_rpc_connected, True)
+textbutton _("Off") action Function(set_discord_rpc_connected, False)
+```
+
+Returns `None`, so it is safe for menu actions.
+
+---
+
 ## 🛡️ Reliability Functions
 
 Available when `discord_rpc_reliability_ren.py` is installed.

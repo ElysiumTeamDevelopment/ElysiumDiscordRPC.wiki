@@ -34,28 +34,7 @@ Use this when you want small Discord RPC controls directly inside the normal `pr
 
 **Important:** these buttons connect or disconnect the live Discord IPC connection. They do not permanently disable the feature in player preferences.
 
-### 1. Add helper functions
-
-Put this near the `preferences` screen in `screens.rpy`, or in any `init python:` block loaded after the Discord RPC module:
-
-```renpy
-init python:
-    def set_discord_rpc_connected(connected):
-        """Connect/disconnect Discord RPC from screen actions."""
-        if connected:
-            if not discord_rpc.enabled:
-                discord_rpc.enabled = True
-            discord_rpc.connect()
-            renpy.notify(_("Discord RPC connected."))
-        else:
-            discord_rpc.disconnect()
-            renpy.notify(_("Discord RPC disconnected."))
-
-        # Keep menu screens open. Do not return True/False from button actions.
-        return None
-```
-
-### 2. Add buttons to `screen preferences()`
+### 1. Add buttons to `screen preferences()`
 
 Find the first settings `hbox` in your `screen preferences()` and add a new `vbox`:
 
@@ -106,49 +85,23 @@ screen preferences():
 
 ### Why use wrapper function?
 
-Do not use this directly in menu buttons:
+`set_discord_rpc_connected()` is provided by `discord_rpc_api_ren.py`. Use it in screens instead of calling core methods directly.
 
-```renpy
-textbutton _("Connected") action Function(discord_rpc.enable)
-```
-
-`discord_rpc.enable()` returns `True` or `False`. In menu screens, returning a value from an action can close the menu or continue game flow in unwanted ways. Wrapper returns `None`, so player stays in settings.
+Do not call core connection methods directly from menu buttons. `discord_rpc.enable()` returns `True` or `False`; in menu screens, returning a value from an action can close the menu or continue game flow in unwanted ways. `set_discord_rpc_connected()` returns `None`, so player stays in settings.
 
 ---
 
-## ✅ Feature Enable / Disable Switch
-
-If you want a true persistent on/off preference, use `persistent.discord_rpc_enabled`.
-
-This setting controls whether the module should be considered enabled by default. It is different from temporary connect/disconnect.
+## ✅ Simple Connection Toggle
 
 ```renpy
 hbox:
     text _("Discord RPC:")
-    textbutton _("Enabled"):
-        action SetVariable("persistent.discord_rpc_enabled", True)
-        selected persistent.discord_rpc_enabled
-    textbutton _("Disabled"):
-        action SetVariable("persistent.discord_rpc_enabled", False)
-        selected not persistent.discord_rpc_enabled
-```
-
-Apply the preference:
-
-```renpy
-init python:
-    def apply_discord_rpc_preference():
-        if persistent.discord_rpc_enabled:
-            discord_rpc.enable()
-        else:
-            discord_rpc.disable()
-        return None
-```
-
-Use it with an Apply button:
-
-```renpy
-textbutton _("Apply") action Function(apply_discord_rpc_preference)
+    textbutton _("On"):
+        action Function(set_discord_rpc_connected, True)
+        selected discord_rpc.connected
+    textbutton _("Off"):
+        action Function(set_discord_rpc_connected, False)
+        selected not discord_rpc.connected
 ```
 
 ---
@@ -175,28 +128,9 @@ timer 1.0 repeat True action NullAction()
 
 ## 🧩 Full Inline Panel
 
-Copy this into `screen preferences()` if you want feature switch, live connection buttons, and status in one compact block:
+Copy this into `screen preferences()` if you want live connection buttons and status in one compact block:
 
 ```renpy
-init python:
-    def set_discord_rpc_connected(connected):
-        if connected:
-            if not discord_rpc.enabled:
-                discord_rpc.enabled = True
-            discord_rpc.connect()
-            renpy.notify(_("Discord RPC connected."))
-        else:
-            discord_rpc.disconnect()
-            renpy.notify(_("Discord RPC disconnected."))
-        return None
-
-    def apply_discord_rpc_preference():
-        if persistent.discord_rpc_enabled:
-            discord_rpc.enable()
-        else:
-            discord_rpc.disable()
-        return None
-
 screen preferences():
     tag menu
 
@@ -217,16 +151,6 @@ screen preferences():
                     textbutton _("Disconnected"):
                         action Function(set_discord_rpc_connected, False)
                         selected not discord_rpc.connected
-
-                vbox:
-                    style_prefix "radio"
-                    label _("RPC Startup")
-                    textbutton _("Enabled"):
-                        action [SetVariable("persistent.discord_rpc_enabled", True), Function(apply_discord_rpc_preference)]
-                        selected persistent.discord_rpc_enabled
-                    textbutton _("Disabled"):
-                        action [SetVariable("persistent.discord_rpc_enabled", False), Function(apply_discord_rpc_preference)]
-                        selected not persistent.discord_rpc_enabled
 
             $ status_info = discord_rpc.get_status_info()
             text _("Status: {color=[status_info['color']]}[status_info['status']]{/color}")
@@ -306,7 +230,7 @@ Connection state lives on `discord_rpc.connected`. Use it for live connect/disco
 - Use `discord_rpc.connect()` / `discord_rpc.disconnect()` for temporary connection controls.
 - Use `discord_rpc.enable()` / `discord_rpc.disable()` for feature-level enable/disable.
 - In screen button actions, prefer small wrapper functions that return `None`.
-- Do not make a button action call `Function(discord_rpc.enable)` directly unless you are okay with its return value affecting menu flow.
+- Do not call core connection methods directly from menu buttons unless you are okay with their return values affecting menu flow.
 - Delete old `.rpyc` files or use Ren'Py "Force Recompile" after editing screens.
 
 ---
